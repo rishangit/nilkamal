@@ -10,6 +10,7 @@ interface ThreeJSViewerProps {
   height?: number;
   onLoad?: () => void;
   onError?: (error: string) => void;
+  color?: string;
 }
 
 const ThreeJSViewer: React.FC<ThreeJSViewerProps> = ({
@@ -17,7 +18,8 @@ const ThreeJSViewer: React.FC<ThreeJSViewerProps> = ({
   width = 600,
   height = 400,
   onLoad,
-  onError
+  onError,
+  color = '#888888'
 }) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
@@ -27,6 +29,25 @@ const ThreeJSViewer: React.FC<ThreeJSViewerProps> = ({
   const objectRef = useRef<THREE.Group | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Function to update material color
+  const updateMaterialColor = (newColor: string) => {
+    if (objectRef.current) {
+      objectRef.current.traverse((child) => {
+        if (child instanceof THREE.Mesh && child.material) {
+          if (Array.isArray(child.material)) {
+            child.material.forEach(mat => {
+              if (mat instanceof THREE.MeshPhongMaterial) {
+                mat.color.set(newColor);
+              }
+            });
+          } else if (child.material instanceof THREE.MeshPhongMaterial) {
+            child.material.color.set(newColor);
+          }
+        }
+      });
+    }
+  };
 
   useEffect(() => {
     if (!mountRef.current) return;
@@ -99,7 +120,7 @@ const ThreeJSViewer: React.FC<ThreeJSViewerProps> = ({
 
         // Add material to all meshes
         const material = new THREE.MeshPhongMaterial({
-          color: 0x888888,
+          color: color,
           shininess: 30,
           transparent: true,
           opacity: 0.9
@@ -143,6 +164,9 @@ const ThreeJSViewer: React.FC<ThreeJSViewerProps> = ({
     };
     animate();
 
+    // Update material color when color prop changes
+    updateMaterialColor(color);
+
     // Handle window resize
     const handleResize = () => {
       if (camera && renderer) {
@@ -171,7 +195,7 @@ const ThreeJSViewer: React.FC<ThreeJSViewerProps> = ({
         renderer.dispose();
       }
     };
-  }, [objUrl, width, height, onLoad, onError]);
+  }, [objUrl, width, height, onLoad, onError, color]);
 
   return (
     <Box className="relative">
