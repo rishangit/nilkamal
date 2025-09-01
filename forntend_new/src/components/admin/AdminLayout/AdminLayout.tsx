@@ -117,7 +117,7 @@ const AdminLayout: React.FC = () => {
               <MenuIcon />
             </IconButton>
             <Typography variant="h6" className="text-gray-900 font-semibold">
-              {navigationItems.find(item => item.path === location.pathname)?.text || 'Admin Panel'}
+              {navigationItems.find(item => item.path === location.pathname)?.text || ''}
             </Typography>
           </Box>
 

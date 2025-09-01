@@ -51,17 +51,7 @@ const ProductDetail: React.FC = () => {
   // Debug logging
   console.log('🔍 ProductDetail render - selectedProduct:', selectedProduct, 'isLoading:', isLoading, 'error:', error);
 
-  const getStatusColor = (stockQuantity: number) => {
-    if (stockQuantity === 0) return 'error';
-    if (stockQuantity < 10) return 'warning';
-    return 'success';
-  };
 
-  const getStatusText = (stockQuantity: number) => {
-    if (stockQuantity === 0) return 'Out of Stock';
-    if (stockQuantity < 10) return 'Low Stock';
-    return 'In Stock';
-  };
 
   const handlePreviousImage = () => {
     if (selectedProduct?.images && selectedProduct.images.length > 0) {
@@ -197,15 +187,7 @@ const ProductDetail: React.FC = () => {
                   </>
                 )}
                 
-                {/* Status Badge */}
-                <Box className="absolute top-4 right-4">
-                  <Chip
-                    label={getStatusText(selectedProduct.stock_quantity || 0)}
-                    color={getStatusColor(selectedProduct.stock_quantity || 0) as any}
-                    size="small"
-                    className="font-semibold"
-                  />
-                </Box>
+
 
                 {/* Image Counter */}
                 {images.length > 1 && (
@@ -288,7 +270,7 @@ const ProductDetail: React.FC = () => {
                     className="capitalize bg-blue-100 text-blue-800"
                   />
                   <Typography variant="h5" className="font-bold text-green-600">
-                    ₹{selectedProduct.price?.toLocaleString() || '0'}
+                    LKR {selectedProduct.price?.toLocaleString() || '0'}
                   </Typography>
                 </Box>
 
@@ -298,36 +280,7 @@ const ProductDetail: React.FC = () => {
               </CardContent>
             </CustomCard>
 
-            {/* Stock Information */}
-            <CustomCard>
-              <CardContent className="p-6">
-                <Typography variant="h6" className="font-semibold text-gray-900 mb-4">
-                  Stock Information
-                </Typography>
 
-                <Box className="space-y-3">
-                  <Box className="flex justify-between items-center">
-                    <Typography variant="body1" className="text-gray-600">
-                      Available Stock:
-                    </Typography>
-                    <Typography variant="body1" className="font-semibold">
-                      {selectedProduct.stock_quantity || 0} units
-                    </Typography>
-                  </Box>
-
-                  <Box className="flex justify-between items-center">
-                    <Typography variant="body1" className="text-gray-600">
-                      Status:
-                    </Typography>
-                    <Chip
-                      label={getStatusText(selectedProduct.stock_quantity || 0)}
-                      color={getStatusColor(selectedProduct.stock_quantity || 0) as any}
-                      size="small"
-                    />
-                  </Box>
-                </Box>
-              </CardContent>
-            </CustomCard>
 
             {/* Product Details */}
             <CustomCard>
@@ -339,7 +292,7 @@ const ProductDetail: React.FC = () => {
                 <Box className="space-y-3">
                   <Box className="flex justify-between items-center">
                     <Typography variant="body1" className="text-gray-600">
-                      Product ID:
+                      Code:
                     </Typography>
                     <Typography variant="body1" className="font-mono text-gray-900">
                       #{selectedProduct.id}
@@ -364,8 +317,21 @@ const ProductDetail: React.FC = () => {
                       Price:
                     </Typography>
                     <Typography variant="body1" className="font-semibold text-green-600">
-                      ₹{selectedProduct.price?.toLocaleString() || '0'}
+                      LKR {selectedProduct.price?.toLocaleString() || '0'}
                     </Typography>
+                  </Box>
+
+                  <Divider />
+
+                  <Box className="flex justify-between items-center">
+                    <Typography variant="body1" className="text-gray-600">
+                      Status:
+                    </Typography>
+                    <Chip
+                      label="Active"
+                      color="success"
+                      size="small"
+                    />
                   </Box>
 
                   <Divider />

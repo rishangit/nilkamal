@@ -120,8 +120,8 @@ const ProductTable: React.FC<ProductTableProps> = ({
                      </TableCell>
                     <TableCell>
                       <Chip
-                        label={product.stock_quantity === 0 ? 'Out of Stock' : 'In Stock'}
-                        color={product.stock_quantity === 0 ? 'error' : 'success' as any}
+                        label="Active"
+                        color="success"
                         size="small"
                       />
                     </TableCell>
