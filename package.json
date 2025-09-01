@@ -1,0 +1,26 @@
+{
+  "name": "nilkamal-fullstack",
+  "version": "1.0.0",
+  "description": "Nilkamal Furniture Management System - Full Stack Application",
+  "main": "index.js",
+  "scripts": {
+    "start": "npm run backend",
+    "dev": "npm run backend:dev",
+    "dev:both": "start npm run backend:dev && start npm run frontend:dev",
+    "backend": "cd backend && npm start",
+    "backend:dev": "cd backend && npm run dev",
+    "frontend": "cd forntend_new && npm run dev",
+    "frontend:dev": "cd forntend_new && npm run dev",
+    "install:all": "npm install && cd backend && npm install && cd ../forntend_new && npm install",
+    "build": "cd forntend_new && npm run build",
+    "test": "cd backend && npm test && cd ../forntend_new && npm test"
+  },
+  "keywords": ["fullstack", "react", "nodejs", "sqlite", "furniture"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {},
+  "workspaces": [
+    "backend",
+    "forntend_new"
+  ]
+}
