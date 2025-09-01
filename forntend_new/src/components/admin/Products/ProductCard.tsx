@@ -10,7 +10,6 @@ import {
   Grid,
 } from '@mui/material';
 import {
-  Inventory as StockIcon,
   Category as CategoryIcon,
 } from '@mui/icons-material';
 
@@ -28,17 +27,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
 }) => {
   const navigate = useNavigate();
 
-  const getStatusColor = (stockQuantity: number) => {
-    if (stockQuantity === 0) return 'error';
-    if (stockQuantity < 10) return 'warning';
-    return 'success';
-  };
 
-  const getStatusText = (stockQuantity: number) => {
-    if (stockQuantity === 0) return 'Out of Stock';
-    if (stockQuantity < 10) return 'Low Stock';
-    return 'In Stock';
-  };
 
   const handleViewDetails = (productId: number) => {
     navigate(`/admin/products/${productId}`);
@@ -77,6 +66,8 @@ const ProductCard: React.FC<ProductCardProps> = ({
     );
   }
 
+  console.log('🔍 ProductCard render - products:', products.map(p => ({ id: p.id, name: p.name, price: p.price, stock: p.stock_quantity })));
+
   return (
     <Grid container spacing={3}>
       {products.map((product) => (
@@ -102,73 +93,65 @@ const ProductCard: React.FC<ProductCardProps> = ({
               }}
             />
             
-            <CardContent className="flex flex-col h-full">
-              {/* Product Name */}
-              <Typography 
-                variant="h6" 
-                className="font-semibold text-gray-900 mb-2"
-                title={product.name}
-                sx={{
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  display: '-webkit-box',
-                  WebkitLineClamp: 2,
-                  WebkitBoxOrient: 'vertical',
-                }}
-              >
-                {product.name}
-              </Typography>
+                         <CardContent className="p-4">
+               {/* Product Name */}
+               <Typography 
+                 variant="h6" 
+                 className="font-semibold text-gray-900 mb-2"
+                 title={product.name}
+                 sx={{
+                   overflow: 'hidden',
+                   textOverflow: 'ellipsis',
+                   display: '-webkit-box',
+                   WebkitLineClamp: 2,
+                   WebkitBoxOrient: 'vertical',
+                 }}
+               >
+                 {product.name}
+               </Typography>
 
-              {/* Description */}
-              <Typography 
-                variant="body2" 
-                className="text-gray-600 mb-3 flex-grow"
-                title={product.description}
-                sx={{
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  display: '-webkit-box',
-                  WebkitLineClamp: 2,
-                  WebkitBoxOrient: 'vertical',
-                }}
-              >
-                {product.description}
-              </Typography>
+               {/* Description */}
+               <Typography 
+                 variant="body2" 
+                 className="text-gray-600 mb-3"
+                 title={product.description}
+                 sx={{
+                   overflow: 'hidden',
+                   textOverflow: 'ellipsis',
+                   display: '-webkit-box',
+                   WebkitLineClamp: 2,
+                   WebkitBoxOrient: 'vertical',
+                 }}
+               >
+                 {product.description}
+               </Typography>
 
-              {/* Category */}
-              <Box className="flex items-center mb-2">
-                <CategoryIcon className="w-4 h-4 text-gray-500 mr-1" />
-                <Chip
-                  label={product.category}
-                  size="small"
-                  className="capitalize text-xs"
-                  variant="outlined"
-                />
-              </Box>
+               {/* Category */}
+               <Box className="flex items-center mb-3">
+                 <CategoryIcon className="w-4 h-4 text-gray-500 mr-1" />
+                 <Chip
+                   label={product.category}
+                   size="small"
+                   className="capitalize text-xs"
+                   variant="outlined"
+                 />
+               </Box>
 
-              {/* Price and Stock */}
-              <Box className="flex justify-between items-center mb-3">
-                <Typography variant="h6" className="font-bold text-blue-600">
-                  ₹{product.price?.toLocaleString() || '0'}
-                </Typography>
-                <Box className="flex items-center">
-                  <StockIcon className="w-4 h-4 text-gray-500 mr-1" />
-                  <Typography variant="body2" className="text-gray-600">
-                    {product.stock_quantity || 0}
-                  </Typography>
-                </Box>
-              </Box>
-
-              {/* Status */}
-              <Box className="mb-3">
-                <Chip
-                  label={getStatusText(product.stock_quantity || 0)}
-                  color={getStatusColor(product.stock_quantity || 0) as any}
-                  size="small"
-                  className="w-full"
-                />
-              </Box>
-            </CardContent>
+               {/* Price and Status Row */}
+               <Box className="flex justify-between items-center mb-3">
+                 <Box className="p-2 bg-gray-50 rounded-lg">
+                   <Typography variant="h6" className="font-bold text-blue-600">
+                     LKR {product.price?.toLocaleString() || '0'}
+                   </Typography>
+                 </Box>
+                 <Chip
+                   label={product.stock_quantity === 0 ? 'Out of Stock' : 'In Stock'}
+                   color={product.stock_quantity === 0 ? 'error' : 'success' as any}
+                   size="small"
+                   className="font-semibold"
+                 />
+               </Box>
+             </CardContent>
           </Card>
         </Grid>
       ))}

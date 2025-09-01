@@ -38,17 +38,7 @@ const ProductTable: React.FC<ProductTableProps> = ({
 }) => {
   const navigate = useNavigate();
   console.log('🔍 ProductTable render - total:', total, 'products.length:', products.length);
-  const getStatusColor = (stockQuantity: number) => {
-    if (stockQuantity === 0) return 'error';
-    if (stockQuantity < 10) return 'warning';
-    return 'success';
-  };
 
-  const getStatusText = (stockQuantity: number) => {
-    if (stockQuantity === 0) return 'Out of Stock';
-    if (stockQuantity < 10) return 'Low Stock';
-    return 'In Stock';
-  };
 
   const handleViewDetails = (productId: number) => {
     navigate(`/admin/products/${productId}`);
@@ -68,7 +58,6 @@ const ProductTable: React.FC<ProductTableProps> = ({
                 <TableCell className="font-semibold">Product</TableCell>
                 <TableCell className="font-semibold">Category</TableCell>
                 <TableCell className="font-semibold">Price</TableCell>
-                <TableCell className="font-semibold">Stock</TableCell>
                 <TableCell className="font-semibold">Status</TableCell>
                 <TableCell className="font-semibold">Actions</TableCell>
               </TableRow>
@@ -76,7 +65,7 @@ const ProductTable: React.FC<ProductTableProps> = ({
             <TableBody>
               {isLoading ? (
                 <TableRow>
-                  <TableCell colSpan={6} className="p-0">
+                  <TableCell colSpan={5} className="p-0">
                     <Box className="p-4">
                       <LinearProgress />
                       <Typography variant="body2" className="text-center mt-2 text-gray-600">
@@ -124,20 +113,15 @@ const ProductTable: React.FC<ProductTableProps> = ({
                         className="capitalize"
                       />
                     </TableCell>
-                    <TableCell>
-                      <Typography variant="body2" className="font-medium text-gray-900">
-                        ₹{product.price.toLocaleString()}
-                      </Typography>
-                    </TableCell>
-                    <TableCell>
-                      <Typography variant="body2" className="text-gray-900">
-                        {product.stock_quantity}
-                      </Typography>
-                    </TableCell>
+                                         <TableCell>
+                       <Typography variant="body2" className="font-medium text-gray-900">
+                         LKR {product.price.toLocaleString()}
+                       </Typography>
+                     </TableCell>
                     <TableCell>
                       <Chip
-                        label={getStatusText(product.stock_quantity)}
-                        color={getStatusColor(product.stock_quantity) as any}
+                        label={product.stock_quantity === 0 ? 'Out of Stock' : 'In Stock'}
+                        color={product.stock_quantity === 0 ? 'error' : 'success' as any}
                         size="small"
                       />
                     </TableCell>
@@ -156,7 +140,7 @@ const ProductTable: React.FC<ProductTableProps> = ({
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={6}>
+                  <TableCell colSpan={5}>
                     <Box className="text-center py-8">
                       <Typography variant="body1" className="text-gray-500">
                         No products found.
